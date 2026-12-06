@@ -44,7 +44,7 @@ function SchemeExplorer({ onBackHome }) {
 
         if (state) params.append("state", state);
 
-        const response = await fetch(`${API_URL}?${params.toString()}`);
+        const response = await fetch(`${API_URL}/schemes?${params.toString()}`);
         const data = await response.json();
 
         if (!response.ok || !data.success) {
