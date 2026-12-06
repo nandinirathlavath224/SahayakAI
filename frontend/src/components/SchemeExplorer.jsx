@@ -90,7 +90,7 @@ function SchemeExplorer({ onBackHome }) {
       setError("");
       setSelectedScheme(null);
 
-      const response = await fetch(`${API_URL}/${schemeId}`);
+     const response = await fetch(`${SCHEME_API}/${schemeId}`);
       const data = await response.json();
 
       if (!response.ok || !data.success) {
