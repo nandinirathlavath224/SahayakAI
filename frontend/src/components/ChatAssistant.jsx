@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import "./ChatAssistant.css";
+import API_URL from "../config";
 
 function ChatAssistant({ onBackHome }) {
   const [messages, setMessages] = useState([]);
@@ -175,7 +176,7 @@ function ChatAssistant({ onBackHome }) {
       }));
 
       const response = await fetch(
-        "http://localhost:5000/api/ai/chat",
+       `${API_URL}/ai/chat`,
         {
           method: "POST",
           headers: {

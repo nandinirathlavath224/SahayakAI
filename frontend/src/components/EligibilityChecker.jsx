@@ -1,7 +1,8 @@
 import { useState } from "react";
 import "./EligibilityChecker.css";
+import API_URL from "../config";
 
-const API_URL = "http://localhost:5000/api";
+
 
 function EligibilityChecker() {
   const [formData, setFormData] = useState({

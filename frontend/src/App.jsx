@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 import schemes from "./data/schemes";
+import API_URL from "./config";
 
 import EligibilityChecker from "./components/EligibilityChecker";
 import Login from "./components/Login";
@@ -160,7 +161,7 @@ function App() {
 
       try {
         const response = await fetch(
-          "http://localhost:5000/api/auth/profile",
+         `${API_URL}/auth/profile`,
           {
             method: "GET",
             headers: {

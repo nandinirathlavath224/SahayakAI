@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import "./NotificationBell.css";
+import API_URL from "../config";
 
-const API_URL = "http://localhost:5000/api/notifications";
+const NOTIFICATION_API = `${API_URL}/notifications`;
 
 function NotificationBell() {
   const [notifications, setNotifications] = useState([]);

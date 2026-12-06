@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./Register.css";
+import API_URL from "../config";
 
 function Register({ onRegisterSuccess, onLoginClick, onBackHome }) {
   const [formData, setFormData] = useState({
@@ -40,7 +41,7 @@ function Register({ onRegisterSuccess, onLoginClick, onBackHome }) {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/register",
+        `${API_URL}/auth/register`,
         {
           method: "POST",
           headers: {

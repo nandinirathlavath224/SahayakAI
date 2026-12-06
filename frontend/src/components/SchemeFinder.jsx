@@ -2,6 +2,7 @@ import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import "./SchemeFinder.css";
+import API_URL from "../config";
 function SchemeFinder() {
   const [formData, setFormData] = useState({
     state: "",
@@ -33,7 +34,7 @@ function SchemeFinder() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/ai/scheme-finder",
+        `${API_URL}/ai/scheme-finder`,
         {
           method: "POST",
           headers: {

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import "./SchemeExplorer.css";
 import SchemeFinder from "./SchemeFinder";
+import API_URL from "../config";
 
-const API_URL = "http://localhost:5000/api/schemes";
+const SCHEME_API = `${API_URL}/schemes`;
 
 function SchemeExplorer({ onBackHome }) {
   const [schemes, setSchemes] = useState([]);

@@ -1,5 +1,25 @@
+# Neon configuration
 .neon
+
+# Dependencies
 node_modules/
-.env.local
-.env
-.env.*.local
+
+# Environment variables and secrets
+.env*
+!.env.example
+
+# Build outputs
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Private keys
+*.pem
+*.key
+
+# Backup files
+frontend/src/DocumentChecklist-backup.jsx
+frontend/src/components/DocumentChecklist-before-fix.jsx

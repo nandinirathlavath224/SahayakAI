@@ -2,6 +2,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./DocumentChecklist.css";
 import html2pdf from "html2pdf.js";
+import API_URL from "../config";
 
 const schemeNameTranslations = {
   "1": { Telugu: "తెలంగాణ పోస్ట్ మెట్రిక్ స్కాలర్‌షిప్‌లు", Hindi: "तेलंगाना पोस्ट मैट्रिक छात्रवृत्तियाँ" },
@@ -1993,10 +1994,7 @@ function DocumentChecklist({ onBackHome }) {
   const documentInputRefs = useRef({});
   const previewUrlsRef = useRef({});
   const checklistRef = useRef(null);
-
-  const API_URL = "http://localhost:5000/api";
   const MAX_DOCUMENT_SIZE = 5 * 1024 * 1024;
-
   const translations = {
     English: {
       title: "Document Checklist Assistant",

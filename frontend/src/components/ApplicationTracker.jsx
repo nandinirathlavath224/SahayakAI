@@ -2,8 +2,9 @@ import { useEffect, useState } from "react";
 import * as XLSX from "xlsx";
 import html2pdf from "html2pdf.js";
 import "./ApplicationTracker.css";
+import API_URL from "../config";
 
-const API_URL = "http://localhost:5000/api";
+
 
 function ApplicationTracker({ onBackHome }) {
   const [schemes, setSchemes] = useState([]);

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./Login.css";
+import API_URL from "../config";
 
 function Login({ onLoginSuccess, onRegisterClick, onBackHome }) {
   const [email, setEmail] = useState("");
@@ -14,7 +15,7 @@ function Login({ onLoginSuccess, onRegisterClick, onBackHome }) {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/login",
+        `${API_URL}/auth/login`,
         {
           method: "POST",
           headers: {
