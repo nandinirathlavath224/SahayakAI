@@ -1,4 +1,3 @@
-
 const MODEL_NAME = process.env.GEMINI_MODEL || "gemini-3.8-flash";
 
 const FALLBACK_MODEL =
@@ -29,15 +28,28 @@ function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-// Identify temporary Gemini errors
+// Identify quota errors (429)
+function isQuotaError(error) {
+  const message = String(error?.message || error).toLowerCase();
+
+  return (
+    error?.status === 429 ||
+    error?.code === 429 ||
+    error?.response?.status === 429 ||
+    message.includes("429") ||
+    message.includes("resource_exhausted") ||
+    message.includes("quota exceeded")
+  );
+}
+
+// Identify temporary availability errors (503)
 function isTemporaryError(error) {
-  const message = String(
-    error?.message || error
-  ).toLowerCase();
+  const message = String(error?.message || error).toLowerCase();
 
   return (
     error?.status === 503 ||
     error?.code === 503 ||
+    error?.response?.status === 503 ||
     message.includes("503") ||
     message.includes("unavailable") ||
     message.includes("high demand") ||
@@ -71,6 +83,15 @@ async function generateWithRetry(ai, model, prompt) {
       return response.text;
 
     } catch (error) {
+
+      // Do not retry quota errors. Switch to fallback instead.
+      if (isQuotaError(error)) {
+        console.warn(
+          `Gemini model ${model} quota exceeded.`
+        );
+        throw error;
+      }
+
       if (!isTemporaryError(error) || attempt === maxRetries) {
         throw error;
       }
@@ -108,15 +129,24 @@ async function generateAIResponse(prompt) {
       primaryError.message
     );
 
-    // Only use fallback for temporary errors
-    if (!isTemporaryError(primaryError)) {
+    // Switch to fallback for quota or temporary availability errors
+    if (
+      !isQuotaError(primaryError) &&
+      !isTemporaryError(primaryError)
+    ) {
       throw primaryError;
     }
   }
 
   // Try fallback model
+  if (MODEL_NAME === FALLBACK_MODEL) {
+    throw new Error(
+      "Primary and fallback Gemini models are configured identically."
+    );
+  }
+
   console.warn(
-    `Primary model unavailable. Trying fallback model: ${FALLBACK_MODEL}`
+    `Primary model unavailable or quota exceeded. Trying fallback model: ${FALLBACK_MODEL}`
   );
 
   try {
