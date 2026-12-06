@@ -1,3 +1,4 @@
+
 const MODEL_NAME = process.env.GEMINI_MODEL || "gemini-3.8-flash";
 
 const FALLBACK_MODEL =
@@ -5,6 +6,7 @@ const FALLBACK_MODEL =
 
 let aiClient = null;
 
+// Initialize Gemini client
 async function getGeminiClient() {
   if (!process.env.GEMINI_API_KEY) {
     throw new Error("Gemini API key is missing.");
@@ -22,10 +24,12 @@ async function getGeminiClient() {
   return aiClient;
 }
 
+// Delay helper
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
+// Identify temporary Gemini errors
 function isTemporaryError(error) {
   const message = String(
     error?.message || error
@@ -41,11 +45,14 @@ function isTemporaryError(error) {
   );
 }
 
+// Generate response with retry attempts
 async function generateWithRetry(ai, model, prompt) {
   const maxRetries = 2;
 
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     try {
+      console.log(`Trying Gemini model: ${model}`);
+
       const response = await ai.models.generateContent({
         model,
         contents: prompt,
@@ -58,6 +65,8 @@ async function generateWithRetry(ai, model, prompt) {
       if (!response.text) {
         throw new Error("Gemini returned an empty response.");
       }
+
+      console.log(`Gemini model ${model} succeeded.`);
 
       return response.text;
 
@@ -77,6 +86,7 @@ async function generateWithRetry(ai, model, prompt) {
   }
 }
 
+// Main AI response function
 async function generateAIResponse(prompt) {
   if (!prompt || typeof prompt !== "string" || !prompt.trim()) {
     throw new Error("A valid prompt is required.");
@@ -84,23 +94,51 @@ async function generateAIResponse(prompt) {
 
   const ai = await getGeminiClient();
 
+  // Try primary model first
   try {
-    return await generateWithRetry(ai, MODEL_NAME, prompt);
-
-  } catch (error) {
-    if (!isTemporaryError(error)) {
-      throw error;
-    }
-
-    console.warn(
-      `Primary Gemini model ${MODEL_NAME} unavailable. Trying fallback model ${FALLBACK_MODEL}.`
+    return await generateWithRetry(
+      ai,
+      MODEL_NAME,
+      prompt
     );
 
-    return await generateWithRetry(
+  } catch (primaryError) {
+    console.error(
+      `Primary Gemini model ${MODEL_NAME} failed:`,
+      primaryError.message
+    );
+
+    // Only use fallback for temporary errors
+    if (!isTemporaryError(primaryError)) {
+      throw primaryError;
+    }
+  }
+
+  // Try fallback model
+  console.warn(
+    `Primary model unavailable. Trying fallback model: ${FALLBACK_MODEL}`
+  );
+
+  try {
+    const fallbackResponse = await generateWithRetry(
       ai,
       FALLBACK_MODEL,
       prompt
     );
+
+    console.log(
+      `Fallback model ${FALLBACK_MODEL} succeeded.`
+    );
+
+    return fallbackResponse;
+
+  } catch (fallbackError) {
+    console.error(
+      `Gemini fallback model ${FALLBACK_MODEL} failed:`,
+      fallbackError.message
+    );
+
+    throw fallbackError;
   }
 }
 
