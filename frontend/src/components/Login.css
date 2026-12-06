@@ -1,0 +1,366 @@
+/* ==========================================
+   SAHAYAK AI - PREMIUM LOGIN PAGE
+========================================== */
+
+/* MAIN BACKGROUND */
+
+.auth-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 20px;
+  box-sizing: border-box;
+
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(91, 76, 255, 0.48), transparent 38%),
+    radial-gradient(ellipse at 88% 25%, rgba(0, 210, 220, 0.30), transparent 35%),
+    radial-gradient(ellipse at 50% 100%, rgba(48, 91, 190, 0.38), transparent 48%),
+    linear-gradient(135deg, #071329 0%, #101c42 48%, #062d42 100%);
+
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* AURORA GLOW */
+
+.auth-container::before {
+  content: "";
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  top: -190px;
+  right: -100px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(117, 92, 255, 0.32),
+    rgba(0, 210, 220, 0.10) 50%,
+    transparent 72%
+  );
+
+  filter: blur(25px);
+  pointer-events: none;
+  z-index: -1;
+
+  animation: auroraFloat 9s ease-in-out infinite alternate;
+}
+
+/* FUTURISTIC GRID */
+
+.auth-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+
+  background-size: 55px 55px;
+  opacity: 0.65;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* BACKGROUND ANIMATION */
+
+@keyframes auroraFloat {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(-45px, 35px) scale(1.12);
+  }
+}
+
+/* LOGIN CARD */
+
+.auth-card {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 440px;
+
+  padding: 42px;
+
+  box-sizing: border-box;
+
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 24px;
+
+  box-shadow: 0 25px 75px rgba(0, 0, 0, 0.30);
+
+  text-align: center;
+
+  animation: authCardEnter 0.6s ease;
+}
+
+/* CARD ANIMATION */
+
+@keyframes authCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* BACK HOME BUTTON */
+
+.back-home-btn {
+  display: block;
+  border: none;
+  background: transparent;
+
+  color: #3757a5;
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+  margin-bottom: 28px;
+
+  transition: 0.3s;
+}
+
+.back-home-btn:hover {
+  color: #193a9c;
+  transform: translateX(-4px);
+}
+
+/* LOGO */
+
+.auth-logo {
+  width: 70px;
+  height: 70px;
+
+  margin: 0 auto 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 21px;
+
+  background: linear-gradient(135deg, #3156c9, #718cf5);
+
+  color: white;
+  font-size: 34px;
+  font-weight: 800;
+
+  box-shadow: 0 10px 25px rgba(49, 86, 201, 0.25);
+}
+
+/* HEADING */
+
+.auth-card h1 {
+  color: #182b55;
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  margin-bottom: 10px;
+}
+
+.auth-subtitle {
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+/* FORM */
+
+.form-group {
+  text-align: left;
+  margin-bottom: 21px;
+}
+
+.form-group label {
+  display: block;
+  color: #263858;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 15px 16px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #dce3ef;
+  border-radius: 12px;
+
+  outline: none;
+  background: #fbfcff;
+
+  color: #263858;
+  font-size: 14px;
+
+  transition: all 0.3s ease;
+}
+
+.form-group input::placeholder {
+  color: #a0aec0;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  background: #ffffff;
+  border-color: #4568d5;
+  box-shadow: 0 0 0 4px rgba(69, 104, 213, 0.11);
+}
+
+/* LOGIN BUTTON */
+
+.auth-submit-btn {
+  width: 100%;
+  padding: 16px;
+  margin-top: 7px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: linear-gradient(135deg, #3156c9, #647eea);
+
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+
+  cursor: pointer;
+
+  box-shadow: 0 8px 20px rgba(49, 86, 201, 0.19);
+
+  transition: all 0.3s ease;
+}
+
+.auth-submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(49, 86, 201, 0.3);
+}
+
+.auth-submit-btn:active {
+  transform: scale(0.98);
+}
+
+.auth-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ERROR MESSAGE */
+
+.auth-error {
+  background: #fff0f0;
+  color: #c53030;
+  padding: 13px;
+
+  border: 1px solid #fed7d7;
+  border-radius: 10px;
+
+  font-size: 13px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+/* SUCCESS MESSAGE */
+
+.auth-success {
+  background: #e8fff1;
+  color: #16834a;
+  padding: 13px;
+
+  border: 1px solid #b7f0cc;
+  border-radius: 10px;
+
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+/* REGISTER LINK */
+
+.auth-switch {
+  margin-top: 27px;
+  color: #718096;
+  font-size: 14px;
+}
+
+.auth-switch button {
+  border: none;
+  background: none;
+
+  color: #3156c9;
+  font-weight: 800;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.auth-switch button:hover {
+  color: #193a9c;
+  text-decoration: underline;
+}
+
+/* FOOTER */
+
+.auth-footer {
+  margin-top: 30px;
+  padding-top: 20px;
+
+  border-top: 1px solid #edf0f6;
+
+  color: #9aa5b5;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+  .auth-container {
+    padding: 20px 14px;
+  }
+
+  .auth-card {
+    padding: 30px 22px;
+    border-radius: 19px;
+  }
+
+  .auth-card h1 {
+    font-size: 25px;
+  }
+
+  .auth-logo {
+    width: 62px;
+    height: 62px;
+    font-size: 30px;
+  }
+
+  .auth-container::before {
+    width: 280px;
+    height: 280px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-container::before,
+  .auth-card {
+    animation: none;
+  }
+}

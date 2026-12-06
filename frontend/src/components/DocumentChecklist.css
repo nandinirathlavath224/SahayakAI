@@ -1,0 +1,714 @@
+/* =========================================
+   SAHAYAK AI - DOCUMENT CHECKLIST
+   Premium Lavender / Sky Blue Theme
+========================================= */
+
+.document-checklist-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(167, 139, 250, 0.19), transparent 28%),
+    radial-gradient(circle at 92% 35%, rgba(125, 211, 252, 0.23), transparent 30%),
+    linear-gradient(135deg, #f5f3ff 0%, #f0f9ff 48%, #ffffff 100%);
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  color: #25234d;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.document-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: 17px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  border-bottom: 1px solid rgba(129, 140, 248, 0.14);
+  box-shadow: 0 5px 25px rgba(48, 40, 110, 0.06);
+}
+
+.document-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.document-logo {
+  width: 53px;
+  height: 53px;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #5143cb, #9275ff);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 900;
+  box-shadow: 0 7px 18px rgba(81, 67, 203, 0.28);
+}
+
+.document-brand h2 {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -0.7px;
+  background: linear-gradient(90deg, #5143cb, #8370ed);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: 0 0 3px;
+}
+
+.document-brand span {
+  font-size: 12px;
+  color: #77738f;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.document-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.document-header-actions select,
+.document-header-actions button {
+  padding: 11px 16px;
+  border-radius: 11px;
+  border: 1px solid #e2defa;
+  background: #ffffff;
+  color: #5143cb;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.document-header-actions select:hover {
+  border-color: #8b7cf0;
+}
+
+.document-header-actions button {
+  background: linear-gradient(135deg, #5143cb, #7967e9);
+  color: white;
+  border: none;
+  box-shadow: 0 5px 14px rgba(81, 67, 203, 0.2);
+}
+
+.document-header-actions button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(81, 67, 203, 0.3);
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.document-main {
+  max-width: 1080px;
+  margin: auto;
+  padding: 55px 24px 75px;
+}
+
+/* =========================================
+   INTRO SECTION
+========================================= */
+
+.document-intro {
+  text-align: center;
+  margin-bottom: 42px;
+  animation: documentFadeIn 0.7s ease;
+}
+
+.document-icon {
+  width: 83px;
+  height: 83px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 26px;
+  font-size: 40px;
+  background: linear-gradient(135deg, #e9e4ff, #e0f4ff);
+  box-shadow:
+    0 10px 30px rgba(81, 67, 203, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.document-intro h1 {
+  font-size: clamp(27px, 4vw, 38px);
+  font-weight: 900;
+  letter-spacing: -1.2px;
+  background: linear-gradient(90deg, #4033a4, #7663e8, #269bc8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: 0 0 14px;
+  line-height: 1.25;
+}
+
+.document-intro p {
+  color: #77738f;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 620px;
+  margin: auto;
+}
+
+/* =========================================
+   SCHEME SELECTOR
+========================================= */
+
+.document-selector {
+  position: relative;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 32px;
+  border-radius: 23px;
+  border: 1px solid rgba(214, 208, 255, 0.7);
+  box-shadow: 0 12px 35px rgba(57, 49, 142, 0.08);
+  margin-bottom: 30px;
+  transition: all 0.3s ease;
+}
+
+.document-selector:hover {
+  box-shadow: 0 16px 40px rgba(57, 49, 142, 0.12);
+}
+
+.document-selector label {
+  display: block;
+  font-size: 16px;
+  font-weight: 850;
+  color: #39318e;
+  margin-bottom: 14px;
+}
+
+.document-selector select {
+  width: 100%;
+  padding: 16px 18px;
+  border: 1.5px solid #e1ddfa;
+  border-radius: 13px;
+  font-size: 14px;
+  font-weight: 600;
+  outline: none;
+  background: linear-gradient(135deg, #fafaff, #f5f9ff);
+  color: #39318e;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.document-selector select:focus {
+  border-color: #7565e8;
+  box-shadow: 0 0 0 4px rgba(117, 101, 232, 0.12);
+  background: #ffffff;
+}
+
+.document-status {
+  margin-top: 14px;
+  color: #5143cb;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.document-error {
+  margin-top: 14px;
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+/* =========================================
+   RESULTS CONTAINER
+========================================= */
+
+.document-results {
+  background: rgba(255, 255, 255, 0.94);
+  padding: 35px;
+  border-radius: 24px;
+  border: 1px solid rgba(220, 216, 255, 0.8);
+  box-shadow: 0 15px 45px rgba(57, 49, 142, 0.09);
+  animation: documentFadeIn 0.5s ease;
+}
+
+.document-scheme-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eeecfa;
+}
+
+.document-scheme-heading h2 {
+  font-size: 23px;
+  font-weight: 850;
+  color: #39318e;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.document-scheme-heading span {
+  background: linear-gradient(135deg, #eeeaff, #e6f4ff);
+  color: #5143cb;
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+/* =========================================
+   STATISTICS CARDS
+========================================= */
+
+.document-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.document-stat-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f4f1ff, #edf7ff);
+  border: 1px solid #e7e2ff;
+  border-radius: 17px;
+  padding: 24px 15px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.document-stat-card:nth-child(2) {
+  background: linear-gradient(135deg, #fff5ec, #fff0f3);
+  border-color: #fbe3e7;
+}
+
+.document-stat-card:nth-child(3) {
+  background: linear-gradient(135deg, #e9fbf5, #eaf7ff);
+  border-color: #d7f2e8;
+}
+
+.document-stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(57, 49, 142, 0.1);
+}
+
+.document-stat-card h3 {
+  font-size: 33px;
+  font-weight: 900;
+  color: #5143cb;
+  margin: 0 0 9px;
+}
+
+.document-stat-card:nth-child(2) h3 {
+  color: #e47b50;
+}
+
+.document-stat-card:nth-child(3) h3 {
+  color: #149b79;
+}
+
+.document-stat-card p {
+  font-size: 12px;
+  color: #77738f;
+  font-weight: 750;
+  margin: 0;
+}
+
+/* =========================================
+   PROGRESS BAR
+========================================= */
+
+.document-progress-section {
+  margin-bottom: 35px;
+  padding: 20px;
+  background: #faf9ff;
+  border: 1px solid #eeebfc;
+  border-radius: 15px;
+}
+
+.document-progress-track {
+  width: 100%;
+  height: 13px;
+  background: #e9e7f4;
+  border-radius: 30px;
+  overflow: hidden;
+  margin-bottom: 13px;
+}
+
+.document-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #5143cb, #8270f1, #20b99a);
+  border-radius: 30px;
+  transition: width 0.5s ease;
+}
+
+.document-progress-section strong {
+  color: #5143cb;
+  font-size: 13px;
+  font-weight: 850;
+}
+
+/* =========================================
+   DOCUMENT LIST
+========================================= */
+
+.document-list {
+  margin-top: 25px;
+}
+
+.document-list h3 {
+  font-size: 20px;
+  font-weight: 850;
+  margin: 0 0 22px;
+  color: #39318e;
+}
+
+.document-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 19px;
+  border: 1px solid #eae8f5;
+  border-radius: 15px;
+  margin-bottom: 14px;
+  background: #ffffff;
+  transition: all 0.25s ease;
+}
+
+.document-item:hover {
+  background: #faf9ff;
+  border-color: #c5bcfa;
+  box-shadow: 0 5px 18px rgba(81, 67, 203, 0.07);
+  transform: translateY(-2px);
+}
+
+.document-item-label {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.document-item input {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  accent-color: #5143cb;
+  cursor: pointer;
+}
+
+.document-item-label span:nth-child(2) {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 650;
+  color: #464365;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.document-checked {
+  background: linear-gradient(135deg, #f0fcf6, #f5fffb);
+  border-color: #a8e4c9;
+}
+
+.document-checked .document-item-label span:nth-child(2) {
+  color: #187653;
+}
+
+.document-check-icon {
+  color: #12a36f;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+/* =========================================
+   DOCUMENT UPLOAD NOTES
+========================================= */
+
+.document-note {
+  margin-top: 15px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #77738f;
+  text-align: center;
+}
+
+.document-item .document-note {
+  text-align: left;
+  padding: 11px 14px;
+  background: #f3f6ff;
+  border-left: 3px solid #8270ed;
+  border-radius: 7px;
+}
+
+.document-item button {
+  transition: all 0.2s ease;
+}
+
+.document-item button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+/* =========================================
+   SUCCESS MESSAGE
+========================================= */
+
+.document-success {
+  background: linear-gradient(135deg, #e5f8ef, #e9fff6);
+  color: #087d54;
+  padding: 19px;
+  border: 1px solid #b9ead3;
+  border-radius: 14px;
+  margin: 25px 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 850;
+}
+
+/* =========================================
+   DOWNLOAD AND PRINT BUTTONS
+========================================= */
+
+.document-action-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 28px;
+}
+
+.document-download-btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  margin-top: 0;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #5143cb, #7965ed);
+  color: white;
+  font-size: 14px;
+  font-weight: 850;
+  cursor: pointer;
+  box-shadow: 0 6px 17px rgba(81, 67, 203, 0.2);
+  transition: all 0.3s ease;
+}
+
+.document-download-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 23px rgba(81, 67, 203, 0.3);
+}
+
+.document-download-btn:active {
+  transform: scale(0.98);
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.document-empty {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 38px 25px;
+  border-radius: 20px;
+  border: 1px solid #e7e2ff;
+  box-shadow: 0 10px 30px rgba(57, 49, 142, 0.07);
+  text-align: center;
+  color: #77738f;
+  font-weight: 650;
+  line-height: 1.8;
+}
+
+.document-empty p:first-child {
+  color: #5143cb;
+  font-size: 16px;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes documentFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+  .document-header {
+    padding: 15px 4%;
+  }
+
+  .document-main {
+    padding: 38px 18px 55px;
+  }
+
+  .document-results {
+    padding: 25px 20px;
+  }
+
+  .document-selector {
+    padding: 25px 20px;
+  }
+
+  .document-intro h1 {
+    font-size: 29px;
+  }
+}
+
+@media (max-width: 650px) {
+  .document-header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .document-brand {
+    justify-content: center;
+  }
+
+  .document-header-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .document-main {
+    padding: 30px 13px 45px;
+  }
+
+  .document-intro {
+    margin-bottom: 30px;
+  }
+
+  .document-intro h1 {
+    font-size: 26px;
+  }
+
+  .document-intro p {
+    font-size: 13px;
+  }
+
+  .document-icon {
+    width: 70px;
+    height: 70px;
+    font-size: 34px;
+  }
+
+  .document-results {
+    padding: 21px 14px;
+    border-radius: 17px;
+  }
+
+  .document-selector {
+    padding: 23px 17px;
+    border-radius: 17px;
+  }
+
+  .document-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .document-stat-card {
+    padding: 18px;
+  }
+
+  .document-scheme-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .document-scheme-heading h2 {
+    font-size: 19px;
+  }
+
+  .document-item {
+    padding: 14px;
+  }
+
+  .document-item-label span:nth-child(2) {
+    font-size: 13px;
+  }
+
+  .document-action-buttons {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   PRINT CHECKLIST
+========================================= */
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .document-results,
+  .document-results * {
+    visibility: visible;
+  }
+
+  .document-results {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 15px;
+    box-shadow: none;
+    border: none;
+    background: white;
+  }
+
+  .document-header,
+  .document-intro,
+  .document-selector {
+    display: none !important;
+  }
+
+  .document-download-btn,
+  .document-item button,
+  .document-item input[type="file"] {
+    display: none !important;
+  }
+
+  .document-action-buttons {
+    display: none !important;
+  }
+
+  .document-item {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ddd;
+    transform: none;
+  }
+
+  .document-item-label {
+    color: #000;
+  }
+
+  .document-note {
+    color: #444;
+  }
+}

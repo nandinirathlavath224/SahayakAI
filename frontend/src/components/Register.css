@@ -1,0 +1,144 @@
+/* ==========================================
+   SAHAYAK AI - PREMIUM AURORA BACKGROUND
+========================================== */
+
+.auth-container:has(.register-card) {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 20px;
+  box-sizing: border-box;
+
+  background-color: #071329;
+
+  background-image:
+    radial-gradient(
+      ellipse at 12% 18%,
+      rgba(91, 76, 255, 0.48),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 88% 25%,
+      rgba(0, 210, 220, 0.30),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(48, 91, 190, 0.38),
+      transparent 48%
+    ),
+    linear-gradient(
+      135deg,
+      #071329 0%,
+      #101c42 48%,
+      #062d42 100%
+    );
+
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* GLOWING AURORA ORB */
+
+.auth-container:has(.register-card)::before {
+  content: "";
+  position: absolute;
+
+  width: 480px;
+  height: 480px;
+
+  top: -190px;
+  right: -100px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(117, 92, 255, 0.32),
+    rgba(0, 210, 220, 0.10) 50%,
+    transparent 72%
+  );
+
+  filter: blur(25px);
+  pointer-events: none;
+  z-index: -1;
+
+  animation: auroraFloat 9s ease-in-out infinite alternate;
+}
+
+/* FUTURISTIC GRID EFFECT */
+
+.auth-container:has(.register-card)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 55px 55px;
+
+  opacity: 0.65;
+
+  mask-image: radial-gradient(
+    ellipse at center,
+    black 10%,
+    transparent 85%
+  );
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* BACKGROUND ANIMATION */
+
+@keyframes auroraFloat {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(-45px, 35px) scale(1.12);
+  }
+}
+
+/* PREMIUM REGISTER CARD */
+
+.register-card {
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.35),
+    0 0 35px rgba(104, 120, 255, 0.12);
+}
+
+/* MOBILE BACKGROUND */
+
+@media (max-width: 550px) {
+  .auth-container:has(.register-card) {
+    padding: 20px 12px;
+  }
+
+  .auth-container:has(.register-card)::before {
+    width: 280px;
+    height: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-container:has(.register-card)::before {
+    animation: none;
+  }
+}
