@@ -28,6 +28,9 @@ const authRoutes = require("./routes/authRoutes");
 app.use("/api/auth", authRoutes);
 const schemeRoutes = require("./routes/schemeRoutes");
 app.use("/api/schemes", schemeRoutes);
+// Leadership & Government Schemes Routes
+const leadershipSchemeRoutes = require("./routes/leadershipSchemeRoutes");
+app.use("/api/leadership-schemes", leadershipSchemeRoutes);
 
 // Application Tracker Routes
 const applicationRoutes = require("./routes/applicationRoutes");

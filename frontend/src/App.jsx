@@ -11,6 +11,7 @@ import ChatAssistant from "./components/ChatAssistant";
 import DocumentChecklist from "./components/DocumentChecklist";
 import ApplicationTracker from "./components/ApplicationTracker";
 import NotificationBell from "./components/NotificationBell";
+import LeadershipSchemes from "./components/LeadershipSchemes";
 
 // Scheme highlights for all six categories
 const schemeHighlights = {
@@ -161,7 +162,7 @@ function App() {
 
       try {
         const response = await fetch(
-         `${API_URL}/auth/profile`,
+          `${API_URL}/auth/profile`,
           {
             method: "GET",
             headers: {
@@ -299,6 +300,15 @@ function App() {
     );
   }
 
+  // Leadership & Government Schemes page
+  if (currentPage === "leadershipSchemes") {
+    return (
+      <LeadershipSchemes
+        onBack={() => setCurrentPage("home")}
+      />
+    );
+  }
+
   // Document Checklist page
   if (currentPage === "documentChecklist") {
     return (
@@ -408,6 +418,14 @@ function App() {
             onClick={() => setCurrentPage("chatAssistant")}
           >
             ✨ AI ASSISTANT
+          </button>
+
+          {/* LAST NAVIGATION BUTTON */}
+          <button
+            className="nav-box"
+            onClick={() => setCurrentPage("leadershipSchemes")}
+          >
+            🏛️ LEADERSHIP & GOVERNMENT SCHEMES
           </button>
 
         </div>
@@ -790,144 +808,144 @@ function App() {
       {/* ELIGIBILITY CHECKER */}
       <EligibilityChecker />
 
-     {/* HOW IT WORKS */}
-<section className="how-section" id="how-it-works">
+      {/* HOW IT WORKS */}
+      <section className="how-section" id="how-it-works">
 
-  <div className="section-heading">
-    <span className="section-label">SIMPLE PROCESS</span>
+        <div className="section-heading">
+          <span className="section-label">SIMPLE PROCESS</span>
 
-    <h2>How Sahayak AI Works</h2>
+          <h2>How Sahayak AI Works</h2>
 
-    <p>
-      Your journey from discovering government schemes to applying
-      for the right benefits — made simple with AI.
-    </p>
-  </div>
+          <p>
+            Your journey from discovering government schemes to applying
+            for the right benefits — made simple with AI.
+          </p>
+        </div>
 
-  <div className="steps-grid">
+        <div className="steps-grid">
 
-    {/* STEP 1 */}
-    <div className="step-card">
+          {/* STEP 1 */}
+          <div className="step-card">
 
-      <span className="step-number">01</span>
-      <div className="step-icon">👤</div>
+            <span className="step-number">01</span>
+            <div className="step-icon">👤</div>
 
-      <h3>Share Your Details</h3>
+            <h3>Share Your Details</h3>
 
-      <p className="step-description">
-        Tell us a little about your needs and circumstances.
-      </p>
+            <p className="step-description">
+              Tell us a little about your needs and circumstances.
+            </p>
 
-      <ul className="step-points">
-        <li>Enter your personal information</li>
-        <li>Select your age and location</li>
-        <li>Share your income details</li>
-        <li>Choose your category and occupation</li>
-      </ul>
+            <ul className="step-points">
+              <li>Enter your personal information</li>
+              <li>Select your age and location</li>
+              <li>Share your income details</li>
+              <li>Choose your category and occupation</li>
+            </ul>
 
-      <div className="step-footer">
-        <span>📋</span> Your profile helps us understand your needs.
-      </div>
+            <div className="step-footer">
+              <span>📋</span> Your profile helps us understand your needs.
+            </div>
 
-    </div>
+          </div>
 
-    <div className="flow-arrow">➜</div>
+          <div className="flow-arrow">➜</div>
 
-    {/* STEP 2 */}
-    <div className="step-card">
+          {/* STEP 2 */}
+          <div className="step-card">
 
-      <span className="step-number">02</span>
-      <div className="step-icon">🤖</div>
+            <span className="step-number">02</span>
+            <div className="step-icon">🤖</div>
 
-      <h3>Discover Schemes</h3>
+            <h3>Discover Schemes</h3>
 
-      <p className="step-description">
-        Explore relevant schemes using our AI-powered assistant.
-      </p>
+            <p className="step-description">
+              Explore relevant schemes using our AI-powered assistant.
+            </p>
 
-      <ul className="step-points">
-        <li>Analyze your eligibility details</li>
-        <li>Find suitable government schemes</li>
-        <li>Explore central and state schemes</li>
-        <li>Get personalized scheme suggestions</li>
-      </ul>
+            <ul className="step-points">
+              <li>Analyze your eligibility details</li>
+              <li>Find suitable government schemes</li>
+              <li>Explore central and state schemes</li>
+              <li>Get personalized scheme suggestions</li>
+            </ul>
 
-      <div className="step-footer">
-        <span>✨</span> Discover opportunities that match your profile.
-      </div>
+            <div className="step-footer">
+              <span>✨</span> Discover opportunities that match your profile.
+            </div>
 
-    </div>
+          </div>
 
-    <div className="flow-arrow">➜</div>
+          <div className="flow-arrow">➜</div>
 
-    {/* STEP 3 */}
-    <div className="step-card">
+          {/* STEP 3 */}
+          <div className="step-card">
 
-      <span className="step-number">03</span>
-      <div className="step-icon">📄</div>
+            <span className="step-number">03</span>
+            <div className="step-icon">📄</div>
 
-      <h3>Understand & Apply</h3>
+            <h3>Understand & Apply</h3>
 
-      <p className="step-description">
-        Review eligibility, documents and official application links.
-      </p>
+            <p className="step-description">
+              Review eligibility, documents and official application links.
+            </p>
 
-      <ul className="step-points">
-        <li>Check scheme eligibility requirements</li>
-        <li>View required documents</li>
-        <li>Access official application portals</li>
-        <li>Track your application progress</li>
-      </ul>
+            <ul className="step-points">
+              <li>Check scheme eligibility requirements</li>
+              <li>View required documents</li>
+              <li>Access official application portals</li>
+              <li>Track your application progress</li>
+            </ul>
 
-      <div className="step-footer">
-        <span>🎯</span> Stay informed throughout your application journey.
-      </div>
+            <div className="step-footer">
+              <span>🎯</span> Stay informed throughout your application journey.
+            </div>
 
-    </div>
+          </div>
 
-  </div>
+        </div>
 
-  {/* PROCESS FLOW */}
-  <div className="process-flow">
+        {/* PROCESS FLOW */}
+        <div className="process-flow">
 
-    <div className="flow-line"></div>
+          <div className="flow-line"></div>
 
-    <div className="flow-item">
-      <span>👤</span>
-      <p>Your Profile</p>
-    </div>
+          <div className="flow-item">
+            <span>👤</span>
+            <p>Your Profile</p>
+          </div>
 
-    <div className="flow-connector">→</div>
+          <div className="flow-connector">→</div>
 
-    <div className="flow-item">
-      <span>🧠</span>
-      <p>AI Analysis</p>
-    </div>
+          <div className="flow-item">
+            <span>🧠</span>
+            <p>AI Analysis</p>
+          </div>
 
-    <div className="flow-connector">→</div>
+          <div className="flow-connector">→</div>
 
-    <div className="flow-item">
-      <span>🏛️</span>
-      <p>Scheme Matching</p>
-    </div>
+          <div className="flow-item">
+            <span>🏛️</span>
+            <p>Scheme Matching</p>
+          </div>
 
-    <div className="flow-connector">→</div>
+          <div className="flow-connector">→</div>
 
-    <div className="flow-item">
-      <span>📑</span>
-      <p>Application Support</p>
-    </div>
+          <div className="flow-item">
+            <span>📑</span>
+            <p>Application Support</p>
+          </div>
 
-    <div className="flow-connector">→</div>
+          <div className="flow-connector">→</div>
 
-    <div className="flow-item">
-      <span>📊</span>
-      <p>Track Progress</p>
-    </div>
+          <div className="flow-item">
+            <span>📊</span>
+            <p>Track Progress</p>
+          </div>
 
-  </div>
+        </div>
 
-</section>
+      </section>
 
       {/* AI ASSISTANT SECTION */}
       <section className="assistant-section">
