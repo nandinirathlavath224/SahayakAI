@@ -1598,3 +1598,33 @@
     padding: 20px;
   }
 }
+/* =========================================
+   SCHEME DETAILS - TEXT READABILITY FIX
+========================================= */
+
+/* Main scheme description */
+.detail-heading > p {
+  color: #475569 !important;
+  font-size: 15px;
+  line-height: 1.9;
+  font-weight: 500;
+}
+
+/* Healthcare / category label */
+.detail-category {
+  color: #6d5bd0 !important;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+/* Scheme title */
+.detail-heading h1 {
+  color: #312e81 !important;
+}
+
+/* Verification badge */
+.verification-badge {
+  background: #dcfce7;
+  color: #166534;
+  font-weight: 800;
+}
